@@ -18,5 +18,35 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7.4-alpine
+    container_name: kode-class-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  permify:
+    image: "ghcr.io/permify/permify:latest"
+    container_name: kode-class-permify
+    command: "serve"
+    restart: unless-stopped
+    ports:
+      - "3476:3476" # HTTP Port
+      - "3478:3478" # gRPC Port
+    healthcheck:
+      test: ["CMD", "permify", "health", "check"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   mysql_data:
+  redis_data:

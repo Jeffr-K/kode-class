@@ -1,10 +1,5 @@
 import { Controller, Get } from "@nestjs/common";
-import {
-	HealthCheck,
-	type HealthCheckService,
-	type HttpHealthIndicator,
-	type MemoryHealthIndicator,
-} from "@nestjs/terminus";
+import { HealthCheck, type HealthCheckService, type HttpHealthIndicator, type MemoryHealthIndicator } from "@nestjs/terminus";
 
 @Controller("health")
 export class HealthController {

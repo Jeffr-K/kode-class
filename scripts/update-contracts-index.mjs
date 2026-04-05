@@ -33,9 +33,7 @@ for (const file of tsFiles) {
 	const rel = relative(generatedDir, file);
 	const service = rel.split("/")[0];
 	if (!grouped[service]) grouped[service] = [];
-	grouped[service].push(
-		`./${relative(indexDir, file).replace(/\\/g, "/").replace(/\.ts$/, "")}`,
-	);
+	grouped[service].push(`./${relative(indexDir, file).replace(/\\/g, "/").replace(/\.ts$/, "")}`);
 }
 
 const lines = [];

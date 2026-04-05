@@ -1,0 +1,57 @@
+# =============================================================================
+# CloudWatch Exporter 설정
+# LocalStack의 CloudWatch 메트릭을 Prometheus 형식으로 노출
+# =============================================================================
+
+region: ap-northeast-2
+
+# LocalStack 커스텀 엔드포인트 설정
+# 환경변수로도 주입 가능: AWS_ENDPOINT_URL=http://localhost:4566
+endpoint_url: "http://host.docker.internal:4566"
+
+# AWS 자격증명은 docker-compose 환경변수로 주입 (test/test)
+
+metrics:
+  # ── ECS 메트릭 ────────────────────────────────────────────────────────────
+  - aws_namespace: AWS/ECS
+    aws_metric_name: CPUUtilization
+    aws_dimensions: [ClusterName, ServiceName]
+    aws_statistics: [Average, Maximum]
+    period_seconds: 60
+    range_seconds: 600
+
+  - aws_namespace: AWS/ECS
+    aws_metric_name: MemoryUtilization
+    aws_dimensions: [ClusterName, ServiceName]
+    aws_statistics: [Average, Maximum]
+    period_seconds: 60
+    range_seconds: 600
+
+  # ── kode-class 커스텀 메트릭 (CloudWatch PutMetricData) ───────────────────
+  - aws_namespace: kode-class/dev/svc-gateway
+    aws_metric_name: ErrorCount
+    aws_dimensions: []
+    aws_statistics: [Sum]
+    period_seconds: 60
+    range_seconds: 600
+
+  - aws_namespace: kode-class/dev/svc-course
+    aws_metric_name: ErrorCount
+    aws_dimensions: []
+    aws_statistics: [Sum]
+    period_seconds: 60
+    range_seconds: 600
+
+  - aws_namespace: kode-class/dev/svc-feedback
+    aws_metric_name: ErrorCount
+    aws_dimensions: []
+    aws_statistics: [Sum]
+    period_seconds: 60
+    range_seconds: 600
+
+  - aws_namespace: kode-class/dev/svc-order
+    aws_metric_name: ErrorCount
+    aws_dimensions: []
+    aws_statistics: [Sum]
+    period_seconds: 60
+    range_seconds: 600

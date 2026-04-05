@@ -1,0 +1,5 @@
+export const CREDENTIAL_REPOSITORY = Symbol("CREDENTIAL_REPOSITORY");
+export const TOKEN_REPOSITORY = "TOKEN_REPOSITORY";
+export const MAIL_PORT = "MAIL_PORT";
+export const JWT_PORT = "JWT_PORT";
+export const PERMIFY_SERVICE = "PERMIFY_SERVICE";

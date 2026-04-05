@@ -1,4 +1,65 @@
+# ── Node.js ────────────────────────────────────────────────────────────────────
 node_modules
 dist
 .turbo
 *.tsbuildinfo
+
+# ── Terraform / Terragrunt ─────────────────────────────────────────────────────
+# Terraform 작업 디렉터리 (.terraform/environments/dev/vpc/.terraform/ 등)
+# 루트 .terraform/ 폴더(IaC 코드)는 추적 대상 — 그 하위의 .terraform/ 작업 디렉터리만 무시
+.terraform/environments/**/.terraform/
+.terraform/modules/**/.terraform/
+
+# Terragrunt 캐시
+.terraform/environments/**/.terragrunt-cache/
+.terraform/modules/**/.terragrunt-cache/
+
+# Terraform 상태 파일 (LocalStack remote state 사용 — 로컬 파일 불필요)
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+
+# Terraform 플랜 파일
+*.tfplan
+*.tfplan.json
+
+# Terraform 자동 생성 파일 (terragrunt generate로 생성됨)
+.terraform/environments/**/provider.tf
+.terraform/environments/**/backend.tf
+.terraform/modules/**/provider.tf
+.terraform/modules/**/backend.tf
+
+# 의존성 잠금 파일 (커밋 권장이나 모노레포 환경 충돌 방지를 위해 제외)
+# .terraform.lock.hcl  ← 필요 시 주석 해제
+
+# ── 환경 변수 / 시크릿 ────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── 로그 ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── 테스트 / 커버리지 ─────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ── 빌드 산출물 ───────────────────────────────────────────────────────────────
+build/
+/out/
+!**/src/**/out/

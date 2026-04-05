@@ -18,6 +18,7 @@
 		"@nestjs/platform-express": "^11.1.18",
 		"@nestjs/terminus": "^11.1.1",
 		"@pkg-database/dsl": "workspace:*",
+		"fp-ts": "^2.16.11",
 		"reflect-metadata": "^0.2.2",
 		"rxjs": "^7.8.2"
 	},

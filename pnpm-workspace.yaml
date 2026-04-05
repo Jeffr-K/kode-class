@@ -2,3 +2,6 @@ packages:
   - "apps/*"
   - "packages/*"
   - "shared/*"
+
+onlyBuiltDependencies:
+  - "@nestjs/swagger"

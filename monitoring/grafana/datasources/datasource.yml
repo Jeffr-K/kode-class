@@ -1,0 +1,75 @@
+# =============================================================================
+# Grafana 데이터소스 자동 프로비저닝
+# Prometheus, Loki, Tempo, CloudWatch(LocalStack) 연결
+# =============================================================================
+
+apiVersion: 1
+
+datasources:
+  # ── Prometheus ─────────────────────────────────────────────────────────────
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      httpMethod: POST
+      exemplarTraceIdDestinations:
+        - name: traceID
+          datasourceUid: tempo
+
+  # ── Loki (로그) ─────────────────────────────────────────────────────────────
+  - name: Loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      derivedFields:
+        # 로그에서 traceId 추출하여 Tempo로 연결
+        - matcherRegex: '"traceId":"(\w+)"'
+          name: TraceID
+          url: "$${__value.raw}"
+          datasourceUid: tempo
+          urlDisplayLabel: "Tempo에서 트레이스 보기"
+
+  # ── Tempo (분산 트레이싱) ────────────────────────────────────────────────────
+  - name: Tempo
+    type: tempo
+    uid: tempo
+    access: proxy
+    url: http://tempo:3200
+    jsonData:
+      tracesToLogsV2:
+        datasourceUid: loki
+        spanStartTimeShift: "-1h"
+        spanEndTimeShift: "1h"
+        filterByTraceID: true
+        filterBySpanID: false
+        customQuery: true
+        query: '{service="${__span.tags["service.name"]}"} |= "${__trace.traceId}"'
+      tracesToMetrics:
+        datasourceUid: prometheus
+        spanStartTimeShift: "-1h"
+        spanEndTimeShift: "1h"
+        queries:
+          - name: "요청 속도"
+            query: 'sum(rate(http_requests_total{service="$${__span.tags["service.name"]}"}[1m]))'
+      serviceMap:
+        datasourceUid: prometheus
+      nodeGraph:
+        enabled: true
+
+  # ── CloudWatch via LocalStack ────────────────────────────────────────────────
+  # LocalStack의 CloudWatch를 Grafana CloudWatch 플러그인으로 연결합니다.
+  # 실제 AWS 대신 LocalStack 엔드포인트를 커스텀 엔드포인트로 사용합니다.
+  - name: CloudWatch (LocalStack)
+    type: cloudwatch
+    access: proxy
+    jsonData:
+      authType: keys
+      defaultRegion: ap-northeast-2
+      # LocalStack 커스텀 엔드포인트 (Grafana CloudWatch 플러그인 지원)
+      endpoint: "http://host.docker.internal:4566"
+    secureJsonData:
+      accessKey: test
+      secretKey: test

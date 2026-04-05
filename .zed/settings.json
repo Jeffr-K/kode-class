@@ -1,0 +1,36 @@
+{
+	// 1. 전역 인레이 힌트 활성화 (이미 되어있지만 명시적 확인)
+	"inlay_hints": {
+		"enabled": true,
+		"show_type_hints": false,
+		"show_parameter_hints": false,
+		"show_other_hints": false,
+		"show_background": false
+	},
+
+	// 2. TypeScript/JavaScript 세부 추론 강화 (vtsls 전용)
+	"lsp": {
+		"vtsls": {
+			"settings": {
+				"typescript": {
+					"inlayHints": {
+						"parameterNames": { "enabled": "all" },
+						"parameterTypes": { "enabled": true },
+						"variableTypes": { "enabled": true },
+						"propertyDeclarationTypes": { "enabled": true },
+						"functionLikeReturnTypes": { "enabled": true }, // 🚀 Effect 반환 타입 볼 때 필수!
+						"enumMemberValues": { "enabled": true }
+					}
+				}
+			}
+		}
+	},
+
+	// 3. (옵션) 특정 언어에서만 더 도드라지게 보고 싶을 때
+	"languages": {
+		"TypeScript": {
+			"format_on_save": "on",
+			"preferred_line_length": 100
+		}
+	}
+}

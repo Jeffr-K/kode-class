@@ -1,0 +1,86 @@
+# =============================================================================
+# Prometheus 설정
+# LocalStack CloudWatch Exporter 및 로컬 서비스 스크레이핑
+# =============================================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: kode-class
+    environment: dev
+
+# 알람 규칙 파일
+rule_files:
+  - "/etc/prometheus/rules/*.yml"
+
+# 알람 전송 (선택)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  # ── Prometheus 자체 메트릭 ──────────────────────────────────────────────────
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # ── LocalStack CloudWatch 메트릭 (CloudWatch Exporter 경유) ─────────────────
+  - job_name: "cloudwatch"
+    static_configs:
+      - targets: ["cloudwatch-exporter:9106"]
+    metrics_path: /metrics
+    scrape_interval: 60s  # CloudWatch API 호출 비용 절감
+
+  # ── svc-gateway (NestJS /metrics 엔드포인트) ─────────────────────────────────
+  - job_name: "svc-gateway"
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # ── svc-course ────────────────────────────────────────────────────────────────
+  - job_name: "svc-course"
+    static_configs:
+      - targets: ["host.docker.internal:8081"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # ── svc-feedback ──────────────────────────────────────────────────────────────
+  - job_name: "svc-feedback"
+    static_configs:
+      - targets: ["host.docker.internal:8082"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # ── svc-order ─────────────────────────────────────────────────────────────────
+  - job_name: "svc-order"
+    static_configs:
+      - targets: ["host.docker.internal:8083"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+
+  # ── MySQL Exporter (kode-class-mysql) ─────────────────────────────────────────
+  # mysqld_exporter를 별도 컨테이너로 띄우거나 직접 스크레이핑
+  # - job_name: "mysql"
+  #   static_configs:
+  #     - targets: ["mysqld-exporter:9104"]
+
+  # ── Redis Exporter (nansa-redis) ──────────────────────────────────────────────
+  # - job_name: "redis"
+  #   static_configs:
+  #     - targets: ["redis-exporter:9121"]
+
+  # ── Kafka (JMX Exporter) ──────────────────────────────────────────────────────
+  # - job_name: "kafka"
+  #   static_configs:
+  #     - targets: ["host.docker.internal:9308"]
+
+  # ── Consul ────────────────────────────────────────────────────────────────────
+  - job_name: "consul"
+    static_configs:
+      - targets: ["host.docker.internal:8500"]
+    metrics_path: /v1/agent/metrics
+    params:
+      format: ["prometheus"]

@@ -7,17 +7,12 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": [
-			"**",
-			"!**/node_modules",
-			"!**/dist",
-			"!**/.turbo",
-			"!packages/@pkg-contracts-http/src/generated"
-		]
+		"includes": ["**", "!**/node_modules", "!**/dist", "!**/.turbo", "!packages/@pkg-contracts-http/src/generated"]
 	},
 	"formatter": {
 		"enabled": true,
-		"indentStyle": "tab"
+		"indentStyle": "tab",
+		"lineWidth": 180
 	},
 	"linter": {
 		"enabled": true,
@@ -28,6 +23,9 @@
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "double"
+		},
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
 		}
 	},
 	"assist": {
