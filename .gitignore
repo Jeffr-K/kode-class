@@ -4,6 +4,10 @@ dist
 .turbo
 *.tsbuildinfo
 
+# Documentation
+/*.md
+!/README.md
+
 # ── Terraform / Terragrunt ─────────────────────────────────────────────────────
 # Terraform 작업 디렉터리 (.terraform/environments/dev/vpc/.terraform/ 등)
 # 루트 .terraform/ 폴더(IaC 코드)는 추적 대상 — 그 하위의 .terraform/ 작업 디렉터리만 무시
