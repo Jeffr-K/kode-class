@@ -1,24 +1,40 @@
 {
-  "name": "kode-class",
-  "private": true,
-  "version": "1.0.0",
-  "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,js,json,md}\""
-  },
-  "devDependencies": {
-    "turbo": "latest",
-    "typescript": "^5.0.0",
-    "prettier": "^3.0.0"
-  },
-  "packageManager": "pnpm@10.32.1",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "pnpm": {
-    "onlyBuiltDependencies": ["@nestjs/core"]
-  }
+	"name": "kode-class",
+	"private": true,
+	"version": "1.0.0",
+	"scripts": {
+		"build": "turbo run build",
+		"dev": "concurrently -n \"app,biome\" -c \"cyan,yellow\" \"turbo run dev\" \"pnpm biome:watch\"",
+		"biome:watch": "chokidar \"apps/**/*.ts\" \"packages/**/*.ts\" \"shared/**/*.ts\" \"scripts/**/*.mjs\" --ignore \"**/node_modules/**\" --ignore \"**/dist/**\" --ignore \"**/generated/**\" -c \"pnpm biome check --write {path}\"",
+		"lint": "biome check apps/ packages/ shared/ scripts/",
+		"lint:fix": "biome check --write apps/ packages/ shared/ scripts/",
+		"format": "biome format --write apps/ packages/ shared/ scripts/",
+		"generate:api": "orval && node scripts/update-contracts-index.mjs",
+		"prepare": "husky"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.10",
+		"@commitlint/cli": "^20.5.0",
+		"@commitlint/config-conventional": "^20.5.0",
+		"chokidar-cli": "^3.0.0",
+		"concurrently": "^9.2.1",
+		"husky": "^9.1.7",
+		"lint-staged": "^16.4.0",
+		"orval": "^8.6.2",
+		"turbo": "latest",
+		"typescript": "^5.0.0"
+	},
+	"packageManager": "pnpm@10.32.1",
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"lint-staged": {
+		"**/*.{ts,js,json,md}": "biome check --write --no-errors-on-unmatched"
+	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"@nestjs/core"
+		]
+	}
 }

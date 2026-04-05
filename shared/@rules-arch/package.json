@@ -1,14 +1,14 @@
 {
-  "name": "@rules-arch/hexagonal",
-  "version": "1.0.0",
-  "private": true,
-  "main": "./index.ts",
-  "dependencies": {
-    "tsarch": "latest"
-  },
-  "devDependencies": {
-    "@jest/globals": "^30.3.0",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^25.5.2"
-  }
+	"name": "@rules-arch/hexagonal",
+	"version": "1.0.0",
+	"private": true,
+	"main": "./index.ts",
+	"dependencies": {
+		"tsarch": "latest"
+	},
+	"devDependencies": {
+		"@jest/globals": "^30.3.0",
+		"@types/jest": "^30.0.0",
+		"@types/node": "^25.5.2"
+	}
 }

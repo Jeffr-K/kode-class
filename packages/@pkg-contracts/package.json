@@ -1,0 +1,19 @@
+{
+	"name": "@pkg-contracts/messaging",
+	"version": "0.1.0",
+	"private": true,
+	"main": "./src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./order": "./src/order/index.ts",
+		"./feedback": "./src/feedback/index.ts",
+		"./course": "./src/course/index.ts",
+		"./events": "./src/events/index.ts"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json"
+	},
+	"devDependencies": {
+		"typescript": "^5.8.3"
+	}
+}
